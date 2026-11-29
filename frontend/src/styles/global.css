@@ -201,6 +201,43 @@ h2 {
   outline: 3px solid #ab6e29;
   outline-offset: 3px;
 }
+/* 威胁评估签发流程 */
+.workflow-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  background: #eef4ee;
+  border: 1px solid #b9cfbc;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: #344e40;
+}
+.workflow-banner strong {
+  color: #175849;
+}
+.link.primary-link {
+  color: #175849;
+  font-weight: 700;
+}
+.link.warn-link {
+  color: #b42318;
+  font-weight: 700;
+}
+.modal-tip {
+  font-size: 12px;
+  color: var(--muted);
+  background: #f6f8fb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  line-height: 1.6;
+}
+.recompute-table th {
+  width: 42%;
+  white-space: nowrap;
+}
 @media (max-width: 720px) {
   .app-shell {
     display: block;

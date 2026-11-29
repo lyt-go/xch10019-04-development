@@ -31,6 +31,28 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  entry?: EntryRow
+  detail?: Record<string, EntryRow | null>
+}
+
+export type RecomputeResult = {
+  ok: boolean
+  message?: string
+  result?: {
+    评估报告ID: number
+    观测强度: number
+    干扰阈值: number
+    复算等级: string
+    原等级: string
+    一致: boolean
+    规则凭据编号: string
+    判定依据: string
+    报告威胁程度?: string
+    威胁程度?: string
+    严重度与规则版本一致?: boolean
+    有无判定单?: boolean
+    说明?: string
+  }
 }
 
 export type OverviewResult = {

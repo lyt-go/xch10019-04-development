@@ -1,6 +1,6 @@
 import { request } from './client'
 import { moduleMeta } from '@/data/modules'
-import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
+import type { ActionResult, EntryRow, OverviewResult, PageResult, RecomputeResult } from '@/data/types'
 
 export { moduleMeta }
 
@@ -66,5 +66,44 @@ export async function downloadEntries(
 export async function loadOverview(): Promise<OverviewResult> {
   const response = await request('/api/overview')
   if (!response.ok) throw new Error('运营概览读取失败')
+  return await response.json()
+}
+
+// ---------- 威胁评估签发流程 ----------
+
+export type SubmitIssuanceInput = {
+  habitat_survey_id?: number | null
+  region?: string
+  intensity?: number | string | null
+  basis_date?: string
+}
+
+export async function submitIssuance(id: number, input: SubmitIssuanceInput): Promise<ActionResult> {
+  const response = await request(`/api/threat_assessment/${id}/submit-issuance`, {
+    method: 'POST',
+    body: JSON.stringify(input),
+  })
+  return await response.json()
+}
+
+export async function issueAssessment(id: number): Promise<ActionResult> {
+  const response = await request(`/api/threat_assessment/${id}/issue`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  })
+  return await response.json()
+}
+
+export async function reissueAssessment(id: number): Promise<ActionResult> {
+  const response = await request(`/api/threat_assessment/${id}/reissue`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  })
+  return await response.json()
+}
+
+export async function recomputeAssessment(id: number): Promise<RecomputeResult> {
+  const response = await request(`/api/threat_assessment/${id}/recompute`)
+  if (!response.ok) throw new Error('等级复算请求失败')
   return await response.json()
 }
